@@ -1,0 +1,43 @@
+{% extends 'TechServ/base.html' %}
+
+{% block title %}Удалить устройство - TechServ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"><i class="bi bi-exclamation-triangle"></i> Подтверждение удаления</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi {{ device.get_image_url }}" style="font-size: 64px; color: #dc3545;"></i>
+                </div>
+                <p class="lead text-center">
+                    Вы уверены, что хотите удалить устройство<br>
+                    <strong>{{ device.brand }} {{ device.model }}</strong>?
+                </p>
+                <p class="text-muted text-center">
+                    Владелец: {{ device.client }}
+                </p>
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Внимание!</strong> Все заказы, связанные с этим устройством, также будут удалены.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'device_detail' device.id %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Отмена
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Да, удалить
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

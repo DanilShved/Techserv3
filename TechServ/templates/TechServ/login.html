@@ -1,0 +1,58 @@
+{% extends 'TechServ/base.html' %}
+
+{% block title %}Вход - TechServ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Вход в систему TechServ</h3>
+            </div>
+            <div class="card-body">
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    <i class="bi bi-exclamation-triangle"></i> 
+                    Неверное имя пользователя или пароль. Попробуйте снова.
+                </div>
+                {% endif %}
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Имя пользователя</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" name="username" id="username" class="form-control" required autofocus>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" name="password" id="password" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right"></i> Войти
+                    </button>
+                </form>
+                
+                <hr>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Тестовые учетные записи:</strong><br>
+                    <i class="bi bi-shield-lock"></i> <strong>Администратор:</strong> admin / Admin123!<br>
+                    <i class="bi bi-wrench"></i> <strong>Мастер:</strong> master / Master123!<br>
+                    <i class="bi bi-person-badge"></i> <strong>Менеджер:</strong> manager / Manager123!<br>
+                    <i class="bi bi-eye"></i> <strong>Наблюдатель:</strong> viewer / Viewer123!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

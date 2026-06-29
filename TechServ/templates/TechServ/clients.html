@@ -1,0 +1,65 @@
+{% extends 'TechServ/base.html' %}
+
+{% block title %}Клиенты - TechServ{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Клиенты</h1>
+    {% if perms.TechServ.edit_clients %}
+    <a href="{% url 'client_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Добавить клиента
+    </a>
+    {% endif %}
+</div>
+
+<div class="row">
+    {% if clients %}
+    {% for client in clients %}
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="card-title">
+                            <i class="bi bi-person-circle"></i>
+                            {{ client.last_name }} {{ client.first_name }}
+                        </h5>
+                        <p class="card-text">
+                            <strong><i class="bi bi-telephone"></i> Телефон:</strong> {{ client.phone }}<br>
+                            <strong><i class="bi bi-envelope"></i> Email:</strong> {{ client.email|default:"-" }}<br>
+                            <strong><i class="bi bi-laptop"></i> Устройств:</strong> {{ client.devices.count }}<br>
+                            <strong><i class="bi bi-calendar"></i> Дата регистрации:</strong> {{ client.created_at|date:"d.m.Y" }}
+                        </p>
+                    </div>
+                    <div class="btn-group-vertical">
+                        <a href="{% url 'client_detail' client.id %}" class="btn btn-sm btn-info mb-1" title="Просмотр">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        {% if perms.TechServ.edit_clients %}
+                        <a href="{% url 'client_edit' client.id %}" class="btn btn-sm btn-warning mb-1" title="Редактировать">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        {% endif %}
+                        {% if perms.TechServ.delete_clients %}
+                        <a href="{% url 'client_delete' client.id %}" class="btn btn-sm btn-danger" title="Удалить">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> Клиентов пока нет.
+            {% if perms.TechServ.edit_clients %}
+            <a href="{% url 'client_create' %}">Добавьте первого клиента</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
